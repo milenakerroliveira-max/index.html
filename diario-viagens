@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diário de Viagens - Post Interativo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e9f5db;
+            color: #1b4332;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .cartao-post {
+            background-color: #ffffff;
+            max-width: 620px;
+            width: 100%;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 8px 24px rgba(27, 67, 50, 0.12);
+        }
+
+        .tag-categoria {
+            display: inline-block;
+            background-color: #d8f3dc;
+            color: #2d6a4f;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 26px;
+            color: #1b4332;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #40916c;
+            margin-bottom: 18px;
+        }
+
+        .foto-post {
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .barra-botoes {
+            display: flex;
+            gap: 12px;
+            border-top: 1px solid #d8f3dc;
+            padding-top: 18px;
+        }
+
+        .botao-acao {
+            flex: 1;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            border: 2px solid #b7e4c7;
+            border-radius: 10px;
+            background-color: #f8faf9;
+            color: #2d6a4f;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .botao-acao:hover {
+            background-color: #d8f3dc;
+        }
+
+        .botao-acao.ativo-like {
+            background-color: #2d6a4f;
+            border-color: #2d6a4f;
+            color: #ffffff;
+        }
+
+        .botao-acao.ativo-deslike {
+            background-color: #d00000;
+            border-color: #d00000;
+            color: #ffffff;
+        }
+
+        .feedback {
+            margin-top: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d6a4f;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="cartao-post">
+        <span class="tag-categoria">Natureza & Aventura</span>
+        <h1>Trilha nas Montanhas ao Amanhecer</h1>
+        <p>Acordar cedo para ver o nascer do sol acima das nuvens recompensa cada passo da caminhada. O ar puro e a paisagem silenciosa renovam todas as energias.</p>
+
+        <img class="foto-post" src="https://unsplash.com" alt="Montanhas cobertas por névoa durante o nascer do sol">
+
+        <div class="barra-botoes">
+            <button class="botao-acao" id="btn-curtir">
+                ❤️ Gostei (<span id="num-curtidas">0</span>)
+            </button>
+            <button class="botao-acao" id="btn-nao-curtir">
+                👎 Não gostei (<span id="num-descurtidas">0</span>)
+            </button>
+        </div>
+
+        <p class="feedback" id="texto-feedback">Avalie esta publicação clicando em um dos botões acima.</p>
+    </main>
+
+    <script>
+        const btnCurtir = document.getElementById('btn-curtir');
+        const btnNaoCurtir = document.getElementById('btn-nao-curtir');
+        const numCurtidas = document.getElementById('num-curtidas');
+        const numDescurtidas = document.getElementById('num-descurtidas');
+        const textoFeedback = document.getElementById('texto-feedback');
+
+        let curtidas = 0;
+        let descurtidas = 0;
+        let votoAtual = null;
+
+        btnCurtir.addEventListener('click', function() {
+            if (votoAtual === 'like') {
+                curtidas--;
+                votoAtual = null;
+                btnCurtir.classList.remove('ativo-like');
+                textoFeedback.textContent = 'Curtida removida.';
+            } else {
+                if (votoAtual === 'deslike') {
+                    descurtidas--;
+                    btnNaoCurtir.classList.remove('ativo-deslike');
+                }
+                curtidas++;
+                votoAtual = 'like';
+                btnCurtir.classList.add('ativo-like');
+                textoFeedback.textContent = 'Você curtiu esta foto de viagem!';
+            }
+            numCurtidas.textContent = curtidas;
+            numDescurtidas.textContent = descurtidas;
+        });
+
+        btnNaoCurtir.addEventListener('click', function() {
+            if (votoAtual === 'deslike') {
+                descurtidas--;
+                votoAtual = null;
+                btnNaoCurtir.classList.remove('ativo-deslike');
+                textoFeedback.textContent = 'Avaliação removida.';
+            } else {
+                if (votoAtual === 'like') {
+                    curtidas--;
+                    btnCurtir.classList.remove('ativo-like');
+                }
+                descurtidas++;
+                votoAtual = 'deslike';
+                btnNaoCurtir.classList.add('ativo-deslike');
+                textoFeedback.textContent = 'Você marcou que não gostou da publicação.';
+            }
+            numCurtidas.textContent = curtidas;
+            numDescurtidas.textContent = descurtidas;
+        });
+    </script>
+
+</body>
+</html>
