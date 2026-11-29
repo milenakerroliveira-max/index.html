@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Bai+Jamjuree:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>O Sinal da Estação Órion</title>
+    <style>
+        body {
+            background-color: #0B132B;
+            color: #FFFFFF;
+            font-family: "Bai Jamjuree", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 700px;
+            margin: 0;
+        }
+
+        button {
+            background-color: #00A896;
+            color: #FFFFFF;
+            font-family: "Bai Jamjuree", sans-serif;
+            font-weight: 600;
+            border: none;
+            padding: 12px 24px;
+            margin: 8px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #028090;
+        }
+
+        .passo {
+            display: none;
+        }
+
+        .passo.ativo {
+            display: block;
+        }
+
+        main {
+            text-align: center;
+            max-width: 90%;
+            width: 600px;
+            background-color: #1C2541;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="passo ativo" id="passo-0">
+            <p>Durante o turno da noite no observatório espacial, seu radar captou um sinal de socorro vindo da Estação Órion, desativada há mais de 50 anos. Como comandante da nave, o que você decide fazer?</p>
+            <button class="btn-proximo" data-proximo="1">Viajar até a Estação Órion</button>
+            <button class="btn-proximo" data-proximo="2">Investigar a origem do sinal no computador</button>
+        </div>
+        <div class="passo" id="passo-1">
+            <p>Você acopla sua nave na Estação Órion. Os corredores estão escuros e apenas as luzes de emergência piscam. Para onde você segue?</p>
+            <button class="btn-proximo" data-proximo="3">Ir para a sala de controle principal</button>
+            <button class="btn-proximo" data-proximo="4">Abortar a missão e voltar para a Terra</button>
+        </div>
+        <div class="passo" id="passo-2">
+            <p>Ao decodificar a frequência no computador, você descobre que o sinal não veio da estação, mas de uma lua gelada próxima a Saturno. Qual é o próximo passo?</p>
+            <button class="btn-proximo" data-proximo="5">Traçar rota para a lua gelada</button>
+            <button class="btn-proximo" data-proximo="6">Enviar uma sonda robótica primeiro</button>
+        </div>
+        <div class="passo" id="passo-3">
+            <p>Na sala de controle, o diário de bordo revela que a tripulação descobriu uma fonte de energia limpa infinita antes de desaparecer no setor de pesquisas.</p>
+            <button class="btn-proximo" data-proximo="7">Entrar no setor de pesquisas</button>
+        </div>
+        <div class="passo" id="passo-4">
+            <p>Você decide que o risco é alto demais e retorna para a Terra em segurança, mas nunca descobre quem enviou o pedido de socorro.</p>
+        </div>
+        <div class="passo" id="passo-5">
+            <p>Pousando na lua gelada, você encontra uma base subterrânea intacta com coordenadas apontando direto para o setor de pesquisas da Estação Órion.</p>
+            <button class="btn-proximo" data-proximo="7">Seguir para o setor de pesquisas</button>
+        </div>
+        <div class="passo" id="passo-6">
+            <p>A sonda perde o sinal ao entrar na atmosfera da lua devido a uma tempestade magnética.</p>
+            <button class="btn-proximo" data-proximo="8">Pilotar a nave pessoalmente até lá</button>
+        </div>
+        <div class="passo" id="passo-7">
+            <p>Dentro do setor de pesquisas, você encontra duas portas blindadas ainda com energia. Qual delas você abre?</p>
+            <button class="btn-proximo" data-proximo="9">Abrir a porta do Laboratório Alfa</button>
+            <button class="btn-proximo" data-proximo="10">Abrir a porta do Hangar Beta</button>
+        </div>
+        <div class="passo" id="passo-8">
+            <p>Com controle manual, você atravessa a tempestade e encontra as coordenadas secretas que levam ao setor de pesquisas da Estação Órion!</p>
+            <button class="btn-proximo" data-proximo="7">Ir para o setor de pesquisas</button>
+        </div>
+        <div class="passo" id="passo-9">
+            <p>No Laboratório Alfa, você encontra o núcleo de energia cristalina intacto e pronto para ser transportado em segurança.</p>
+            <button class="btn-proximo" data-proximo="11">Levar a descoberta para a humanidade</button>
+        </div>
+        <div class="passo" id="passo-10">
+            <p>O Hangar Beta está vazio, contendo apenas cápsulas de fuga já utilizadas há décadas.</p>
+            <button class="btn-proximo" data-proximo="12">Voltar e tentar o Laboratório Alfa</button>
+        </div>
+        <div class="passo" id="passo-11">
+            <p>Parabéns! Você resgatou a maior descoberta científica do século e garantiu energia limpa para toda a Terra!</p>
+        </div>
+        <div class="passo" id="passo-12">
+            <p>Retornando ao corredor principal e abrindo o Laboratório Alfa, você finalmente encontra o núcleo de energia cristalina intacto.</p>
+            <button class="btn-proximo" data-proximo="11">Levar a descoberta para a humanidade</button>
+        </div>
+    </main>
+
+    <script>
+        const avanca = document.querySelectorAll('.btn-proximo');
+
+        avanca.forEach(button => {
+            button.addEventListener('click', function(){
+                const atual = document.querySelector('.ativo');
+                const proximoPasso = 'passo-' + this.getAttribute('data-proximo');
+
+                atual.classList.remove('ativo');
+                document.getElementById(proximoPasso).classList.add('ativo');
+            })
+        })
+    </script>
+</body>
+</html>
