@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio Interativo - Efeitos e Sombras</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            line-height: 1.6;
+        }
+
+        body.tema-escuro {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #ffffff;
+            padding: 32px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+        }
+
+        header h1 {
+            font-size: 26px;
+            text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-tema {
+            background-color: #ffffff;
+            color: #6366f1;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-tema:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+            background-color: #eef2ff;
+        }
+
+        main {
+            max-width: 1020px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .titulo-secao {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .titulo-secao h2 {
+            font-size: 28px;
+            color: #6366f1;
+            margin-bottom: 8px;
+        }
+
+        body.tema-escuro .titulo-secao h2 {
+            color: #a5b4fc;
+        }
+
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            justify-content: center;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            flex: 1 1 280px;
+            max-width: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+        }
+
+        body.tema-escuro .card {
+            background-color: #1e293b;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 35px rgba(99, 102, 241, 0.22);
+        }
+
+        .card img {
+            width: 100%;
+            height: 175px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.03);
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 15px;
+            color: #475569;
+            margin-bottom: 20px;
+        }
+
+        body.tema-escuro .card p {
+            color: #cbd5e1;
+        }
+
+        .btn-acao {
+            width: 100%;
+            padding: 12px;
+            background-color: #6366f1;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-acao:hover {
+            background-color: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(99, 102, 241, 0.45);
+        }
+
+        .btn-acao.curtido {
+            background-color: #10b981;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            margin-top: 48px;
+            font-size: 14px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Galeria de Interfaces & Efeitos</h1>
+        <button class="btn-tema" onclick="mudarTema()">🌙 Alternar Tema</button>
+    </header>
+
+    <main>
+        <section class="titulo-secao">
+            <h2>Efeitos Visuais e Sombras no CSS</h2>
+            <p>Passe o mouse sobre os cartões e botões para ver as sombras, elevações e transições suaves.</p>
+        </section>
+
+        <section class="cards-container">
+            <article class="card">
+                <div>
+                    <img src="https://unsplash.com" alt="Interface moderna exibida em tela de computador">
+                    <h3>Sombras com Box-Shadow</h3>
+                    <p>Adiciona profundidade e destaque aos cartões, separando os elementos do fundo da página.</p>
+                </div>
+                <button class="btn-acao" onclick="curtirCard(this)">👍 Curtir efeito</button>
+            </article>
+
+            <article class="card">
+                <div>
+                    <img src="https://unsplash.com" alt="Projeto de design digital com paleta de cores">
+                    <h3>Transições Suaves</h3>
+                    <p>Com a propriedade transition, mudanças de cor, escala e posição acontecem de forma fluida.</p>
+                </div>
+                <button class="btn-acao" onclick="curtirCard(this)">👍 Curtir efeito</button>
+            </article>
+
+            <article class="card">
+                <div>
+                    <img src="https://unsplash.com" alt="Painel digital com gráficos e botões interativos">
+                    <h3>Interação com Hover</h3>
+                    <p>Responde imediatamente ao cursor do mouse, tornando a navegação mais intuitiva e dinâmica.</p>
+                </div>
+                <button class="btn-acao" onclick="curtirCard(this)">👍 Curtir efeito</button>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>Projeto desenvolvido na lição 8: Efeitos e sombras</p>
+    </footer>
+
+    <script>
+        function mudarTema() {
+            const corpoPagina = document.body;
+            const botao = document.querySelector('.btn-tema');
+
+            if (corpoPagina.classList.contains('tema-escuro')) {
+                corpoPagina.classList.remove('tema-escuro');
+                botao.textContent = '🌙 Alternar Tema';
+            } else {
+                corpoPagina.classList.add('tema-escuro');
+                botao.textContent = '☀️ Alternar Tema';
+            }
+        }
+
+        function curtirCard(botao) {
+            botao.classList.toggle('curtido');
+            if (botao.classList.contains('curtido')) {
+                botao.textContent = '✅ Curtido!';
+            } else {
+                botao.textContent = '👍 Curtir efeito';
+            }
+        }
+    </script>
